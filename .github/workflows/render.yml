@@ -45,18 +45,3 @@ jobs:
             out/*.mp4
             out/*.png
           if-no-files-found: error
-
-
-      - name: Render
-        env:
-          CHROME: /usr/bin/google-chrome
-        run: npm run ${{ inputs.mode }}
-
-      - uses: actions/upload-artifact@v4
-        if: success()
-        with:
-          name: ${{ inputs.mode }}
-          path: |
-            out/*.mp4
-            out/*.png
-          if-no-files-found: error
