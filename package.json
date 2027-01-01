@@ -1,0 +1,13 @@
+{
+  "name": "animations-jeek",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "stills": "node cartoon/make.mjs scene.js out/still.png --at 0.5,2,6.5,8.3,11.8,14.5,16,19.5",
+    "video": "node cartoon/make.mjs scene.js out/short.mp4"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}
