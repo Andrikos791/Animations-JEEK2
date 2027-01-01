@@ -1,0 +1,44 @@
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills = quick test frames, video = full MP4"
+        type: choice
+        options: [stills, video]
+        default: stills
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-nunito
+
+      - name: Install three.js
+        run: npm ci
+
+      - name: Render
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: npm run ${{ inputs.mode }}
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: ${{ inputs.mode }}
+          path: |
+            out/*.mp4
+            out/*.png
+          if-no-files-found: error
